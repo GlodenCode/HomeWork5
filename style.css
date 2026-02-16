@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f6f6;
+}
+
+/* LOADER */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 6px solid #ddd;
+  border-top: 6px solid #ff5722;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* GRID LAYOUT */
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "nav main"
+    "footer footer";
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr auto;
+
+  padding-top: 140px;
+  padding-bottom: 80px; /* space for fixed footer */
+}
+
+.site-header { grid-area: header; }
+.sidebar { grid-area: nav; }
+.content { grid-area: main; }
+.site-footer { grid-area: footer; }
+
+/* FIXED HEADER */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  background: #111;
+  color: white;
+  padding: 18px 20px;
+  z-index: 1000;
+}
+
+/* STEP 1: FLEXBOX SIDEBAR NAV */
+.sidebar {
+  background: #ededed;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  position: sticky;
+  top: 140px;
+  height: calc(100vh - 140px - 80px);
+}
+
+/* evenly spaced buttons */
+.sidebar a:not(.resume-btn) {
+  flex-grow: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+  color: black;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* RESUME BUTTON */
+.sidebar a.resume-btn {
+  margin-top: auto;
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  padding: 14px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+/* STEP 2: FLEX MAIN */
+.content {
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+section {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+
+  scroll-margin-top: 160px;
+}
+
+/* STEP 3: SKILLS GRID */
+.skills-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.skill-group {
+  background: #fafafa;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.skill-featured {
+  grid-column: span 2;
+}
+
+/* PROJECT GRID */
+.projects-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.project-card {
+  background: #fafafa;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.project-featured {
+  grid-column: span 2;
+}
+
+/* PROJECT IMAGES (grid + hover) */
+.project-images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 images = looks better */
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.project-images img {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-images img:hover {
+  transform: scale(1.04);
+  opacity: 0.95;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+th {
+  background: #eee;
+}
+
+/* CLEAN FIXED FOOTER */
+.site-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  height: 50px;
+  background: rgba(17, 17, 17, 0.95);
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1000;
+}
+
+/* Links in content */
+a {
+  color: #0b66c3;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* HOVER "POP" INTERACTIVITY BACK */
+.skill-group,
+.project-card,
+.sidebar a:not(.resume-btn),
+section {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.skill-group:hover,
+.project-card:hover,
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar a:not(.resume-btn):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  background: #f2f2f2;
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-areas:
+      "header"
+      "nav"
+      "main"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .project-images {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Austin Squier Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Loading Spinner -->
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="layout">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <h1>Austin Squier</h1>
+      <h2>Computer Science Student</h2>
+    </header>
+
+    <!-- SIDEBAR (Flexbox Nav) -->
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+
+      <a class="resume-btn"
+         href="https://docs.google.com/document/d/151b9jJ31yyif55YB40cF_LvkwjPYBwRMTOG4fNrkbXE/export?format=pdf"
+         target="_blank">
+        Download Resume (PDF)
+      </a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <section id="summary">
+        <h3>About Me</h3>
+        <p>
+          Hello! My name is Austin Squier, and I am a computer science student studying
+          at Northern Arizona University. I currently work at W.L. Gore and aspire to
+          work in IT or Data Analytics.
+        </p>
+      </section>
+
+      <section id="skills">
+        <h3>Skills</h3>
+
+        <div class="skills-grid">
+          <div class="skill-group skill-featured">
+            <h4>Programming Languages</h4>
+            <ul>
+              <li>Python</li>
+              <li>Java</li>
+              <li>C</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4>Web Development</h4>
+            <ul>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4>Tools</h4>
+            <ul>
+              <li>Git</li>
+              <li>Docker</li>
+              <li>Linux</li>
+              <li>VS Code</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4>Soft Skills</h4>
+            <ul>
+              <li>Problem Solving</li>
+              <li>Communication</li>
+              <li>Teamwork</li>
+              <li>Time Management</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h3>Projects</h3>
+
+        <div class="projects-grid">
+          <article class="project-card project-featured">
+            <h4>Manufacturing Log Analyzer (Python CLI)</h4>
+            <p>
+              A command-line tool that analyzes Linux-style log files and generates CSV reports.
+            </p>
+
+            <!-- Pictures BACK -->
+            <div class="project-images">
+              <img class="proj-img" src="log_output.png" alt="Log output" />
+              <img class="proj-img" src="csv_report.png" alt="CSV report" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="education">
+        <h3>Education & Experience</h3>
+
+        <table>
+          <tr>
+            <th>Institution / Company</th>
+            <th>Role</th>
+            <th>Duration</th>
+          </tr>
+          <tr>
+            <td>Northern Arizona University</td>
+            <td>B.S. Computer Science</td>
+            <td>Current</td>
+          </tr>
+          <tr>
+            <td>W.L. Gore</td>
+            <td>CRC Associate</td>
+            <td>Current</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- FULL CONTACT SECTION -->
+      <section id="contact">
+        <h3>Contact</h3>
+        <p>
+          Email: <a href="mailto:als2257@nau.edu">als2257@nau.edu</a><br>
+          Phone: <a href="tel:+19282341656">(928) 234-1656</a><br>
+          GitHub:
+          <a href="https://github.com/GlodenCode" target="_blank">github.com/GlodenCode</a><br>
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/austin-squier-73638823b/" target="_blank">
+            linkedin.com/in/austin-squier
+          </a>
+        </p>
+      </section>
+
+    </main>
+
+    <!-- CLEAN FIXED FOOTER (not redundant) -->
+    <footer class="site-footer">
+      © 2026 Austin Squier
+    </footer>
+
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      document.getElementById("loader").style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
